@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { reliability } from './reliability.mjs';
+import { reliability, testFailedReload } from './reliability.mjs';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, cp, readFile, readdir, rm, stat, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -163,6 +163,7 @@ try {
       const json = await glbMeta(await readFile(path));
       const rootNode = json.nodes[json.scenes[0].nodes[0]];
       assert.ok((rootNode.translation ?? [0, 0, 0]).every((n) => Math.abs(n) < 1e-5), 'Gallery offset survived Scene switch');
+      await testFailedReload(page, layoutFile, layout);
       assert.deepEqual(await page.evaluate(() => window.__errors), []);
       assert.deepEqual(errors, []);
     } finally {

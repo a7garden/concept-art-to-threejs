@@ -16,6 +16,7 @@ const inspectFrame = savedFrame?.length === 4 && savedFrame.every(Number.isFinit
 if (SHOT) document.body.classList.add('shot');
 const $ = (id) => document.getElementById(id);
 const errors = [];
+let reloadError = '';
 window.__errors = errors;
 window.__ready = false;
 
@@ -292,6 +293,7 @@ function syncUI() {
 let pendingView = Promise.resolve();
 let viewRequest = 0;
 function show() {
+  $('expOne').disabled = $('expAll').disabled = true;
   const request = ++viewRequest;
   window.__ready = false;
   pendingView = pendingView.catch(() => {}).then(() => {
@@ -303,12 +305,16 @@ function show() {
 
 async function renderView(request) {
   errors.length = 0;
+  if (reloadError) errors.push(reloadError);
   resize();
   if (state.mode === 'scene') await showScene();
   else if (state.mode === 'asset' && state.id) await showAsset(state.id);
   else { state.mode = 'gallery'; await showGallery(); }
+  if (request !== viewRequest) return;
   applyViewOptions();
   syncUI();
+  $('expOne').disabled = !current || errors.length > 0;
+  $('expAll').disabled = errors.length > 0;
   renderer.render(scene, camera);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (request === viewRequest) window.__ready = true;
@@ -324,6 +330,7 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 async function exportGLB(obj, name) {
+  if (errors.length) { syncUI(); return; }
   const clone = obj.clone(true);
   clone.position.set(0, 0, 0);
   const buf = await new GLTFExporter().parseAsync(clone, { binary: true, onlyVisible: true });
@@ -368,11 +375,14 @@ async function boot() {
       sceneDef = nextScene;
       state.stamp = Date.now();
       setupLights();
+      reloadError = '';
       await show();
     } catch (e) {
+      $('expOne').disabled = $('expAll').disabled = true;
+      reloadError = e.message;
       errors.length = 0;
-      errors.push(e.message);
-      $('errors').textContent = e.message;
+      errors.push(reloadError);
+      $('errors').textContent = reloadError;
     }
   };
   $('opacity').oninput = (e) => { state.overlay = +e.target.value; $('overlay').style.opacity = state.overlay; };

@@ -3,6 +3,23 @@ import { readFile, writeFile, readdir, mkdir, rmdir, unlink } from 'node:fs/prom
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+export async function testFailedReload(page, layoutFile, layout) {
+  await writeFile(layoutFile, JSON.stringify({ instances: [{ asset: 'missing' }] }));
+  await page.locator('#rebuild').click();
+  await page.waitForFunction(() => window.__errors.some((m) => m.includes('unknown asset')));
+  await page.locator('[data-mode=gallery]').click();
+  await page.waitForFunction(() => window.__ready === true);
+  assert.ok(await page.locator('#expOne').isDisabled(), 'stale model can be exported after a failed rebuild');
+  assert.ok(await page.locator('#expAll').isDisabled());
+  assert.match(await page.locator('#errors').textContent(), /unknown asset/);
+  await writeFile(layoutFile, JSON.stringify(layout));
+  await page.locator('#rebuild').click();
+  await page.waitForFunction(() => window.__ready && !window.__errors.length);
+  assert.ok(await page.locator('#expOne').isEnabled());
+  await page.locator('[data-mode=scene]').click();
+  await page.waitForFunction(() => window.__ready === true);
+}
+
 export async function reliability({ project, cmd, manifest, layout, exports, glbMeta }) {
   const scene = join(project, 'scene.json'), assets = join(project, 'assets.json');
   const output = (name) => join(exports, name);

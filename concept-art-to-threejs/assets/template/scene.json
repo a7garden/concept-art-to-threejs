@@ -1,0 +1,5 @@
+{
+  "camera": { "pos": [0, 1.7, 12], "target": [0, 1.2, 0], "fov": 40 },
+  "ground": { "size": 80, "color": "#6f7f55" },
+  "instances": []
+}

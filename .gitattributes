@@ -1,0 +1,3 @@
+* text=auto
+# Keep the exact upstream license and document bytes on Windows too.
+concept-art-to-threejs/references/vendor/cloudai-x/threejs-skills/* -text

@@ -1,0 +1,16 @@
+node_modules/
+shots/
+exports/
+reference/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.glb
+*.gltf
+*.blend
+*.psd
+.DS_Store
+Thumbs.db
+__MACOSX/

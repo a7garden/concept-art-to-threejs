@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept → 3D assets</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+<style>
+  :root { color-scheme: dark; font: 13px/1.4 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: #15171a; color: #d8dbe0; }
+  #side { width: 270px; flex: none; overflow-y: auto; padding: 12px; border-right: 1px solid #2a2e34; display: flex; flex-direction: column; gap: 12px; }
+  #side h1 { font-size: 14px; margin: 0; }
+  #side h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8a919c; margin: 0 0 6px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { background: #262a30; color: inherit; border: 1px solid #353a42; border-radius: 6px; padding: 5px 9px; cursor: pointer; font: inherit; }
+  button:hover { background: #30353c; }
+  button.on { background: #3b5bdb; border-color: #4c6ef5; }
+  #list button { display: block; width: 100%; text-align: left; margin-bottom: 3px; }
+  #list small { color: #8a919c; }
+  label { display: flex; align-items: center; gap: 6px; }
+  #info { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; background: #1d2024; padding: 8px; border-radius: 6px; }
+  #errors { white-space: pre-wrap; color: #ff8787; font-family: ui-monospace, monospace; font-size: 12px; }
+  #stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #frame { position: relative; }
+  #frame canvas { display: block; }
+  #overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+  body.shot #side { display: none; }
+</style>
+</head>
+<body>
+<aside id="side">
+  <h1 id="title">Concept → 3D</h1>
+  <div class="row">
+    <button data-mode="gallery">Gallery</button>
+    <button data-mode="scene">Scene</button>
+    <button id="rebuild" title="Re-import modules after editing">Rebuild</button>
+  </div>
+  <section><h2>Assets</h2><div id="list"></div></section>
+  <section id="sceneCtl"><h2>Reference overlay</h2>
+    <input id="opacity" type="range" min="0" max="1" step="0.05" value="0" style="width:100%">
+  </section>
+  <section><h2>View</h2>
+    <label><input type="checkbox" id="optHuman" checked> 1.7 m human for scale</label>
+    <label><input type="checkbox" id="optBox"> bounding box</label>
+    <label><input type="checkbox" id="optWire"> wireframe</label>
+    <label><input type="checkbox" id="optVariants"> show variants</label>
+  </section>
+  <section><h2>Export</h2>
+    <div class="row"><button id="expOne">GLB (current)</button><button id="expAll">GLB (all assets)</button><button id="png">PNG</button></div>
+  </section>
+  <section><h2>Info</h2><div id="info">—</div></section>
+  <div id="errors"></div>
+</aside>
+<main id="stage"><div id="frame"><canvas id="c"></canvas><img id="overlay" alt=""></div></main>
+<script type="module" src="./src/viewer.js"></script>
+</body>
+</html>

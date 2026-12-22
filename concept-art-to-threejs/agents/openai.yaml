@@ -1,0 +1,6 @@
+interface:
+  display_name: "Concept art → three.js assets"
+  short_description: "배경 컨셉 아트의 요소들을 three.js 절차적 3D 에셋과 GLB로 만들기"
+  default_prompt: "Use $concept-art-to-threejs to turn this concept art into three.js 3D assets."
+policy:
+  allow_implicit_invocation: true

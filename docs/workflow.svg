@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="218" viewBox="0 0 930 218" role="img" aria-labelledby="t d">
+  <title id="t">Concept Art to Three.js workflow</title>
+  <desc id="d">Three stages: identify the asset, verify it as a standalone 3D object, then assemble and export the scene.</desc>
+  <rect width="930" height="218" rx="21" fill="#e7efed"/>
+  <g fill="#fbfcfa"><rect x="18" y="18" width="275" height="182" rx="16"/><rect x="327" y="18" width="275" height="182" rx="16"/><rect x="636" y="18" width="276" height="182" rx="16"/></g>
+  <g stroke="#779993" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M302 104h16m-6-6 6 6-6 6"/><path d="M611 104h16m-6-6 6 6-6 6"/></g>
+  <g font-family="system-ui, sans-serif" fill="#20433e">
+    <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#547971"><text x="38" y="51">01 / ANALYZE</text><text x="347" y="51">02 / CHECK</text><text x="656" y="51">03 / OUTPUT</text></g>
+    <g font-size="22" font-weight="700"><text x="38" y="135">Identify the asset</text><text x="347" y="135">Inspect it alone</text><text x="656" y="135">Assemble + export</text></g>
+    <g font-size="14"><text x="38" y="160">Type, structure, intended style</text><text x="347" y="160">Four views, pivot and joins</text><text x="656" y="160">Placement, overlay and GLB</text></g>
+  </g>
+  <g fill="#adccc3" stroke="#56877b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="40" y="65" width="58" height="44" rx="5"/>
+    <path d="M40 103 55 90l10 6 10-12 23 18z" fill="#d9e8d2"/><circle cx="82" cy="77" r="4" fill="#f0cca1"/>
+    <path d="M350 81l29-17 28 17v30l-28 16-29-16z" transform="translate(0,-8)" fill="#d8e7d5"/>
+    <path d="M350 73l29 17 28-17m-28 17v29" fill="none"/>
+    <path d="M656 97l28-16 32 18-28 15z" fill="#d8e7d5"/>
+    <path d="M685 66l11 7v17l-11 7-12-7V73z"/><path d="M673 73l12 7 11-7m-11 7v17" fill="none"/>
+    <path d="M711 73h17m-6-6 6 6-6 6" fill="none"/>
+  </g>
+</svg>

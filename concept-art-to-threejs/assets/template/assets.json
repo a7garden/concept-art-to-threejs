@@ -1,0 +1,20 @@
+{
+  "project": "concept-assets",
+  "reference": "reference/concept.png",
+  "units": "meters",
+  "style": {
+    "look": "describe the look in one line",
+    "flatShading": false,
+    "notes": ""
+  },
+  "palette": {},
+  "lighting": {
+    "background": "#a9c6e8",
+    "sky": "#dbe8ff",
+    "ground": "#5b4a3a",
+    "hemiIntensity": 1.1,
+    "sun": { "color": "#fff1d6", "intensity": 2.6, "dir": [0.6, 1.0, 0.4] },
+    "fog": null
+  },
+  "assets": []
+}

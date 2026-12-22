@@ -1,0 +1,23 @@
+{
+  "name": "concept-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "palette": "node tools/palette.mjs",
+    "shots": "node tools/shots.mjs",
+    "export": "node tools/export_glb.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "jpeg-js": "0.4.4",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
